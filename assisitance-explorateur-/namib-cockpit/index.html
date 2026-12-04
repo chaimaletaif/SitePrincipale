@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3fa57b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Assistance explorateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-glass" viewBox="0 0 24 24"><path d="M5.12 4.1A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .99 1.1L17.19 20.2A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-1.99-1.8z"/><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol><symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol></svg>
+
+<div id="veil" onclick="toggleSide()" class="veil hidden"></div>
+
+<aside id="side" class="side -translate-x-full">
+  <div class="brand"><span class="brand-mark">QX</span><div><b>Explorateur</b><small>Assistance terrain</small></div></div>
+  <nav class="nav">
+    <a href="#dash" class="menu-item menu-item-active"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg><span>Accueil</span></a>
+    <a href="#pos" class="menu-item menu-item-inactive"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Position</span></a>
+    <a href="#alertes" class="menu-item menu-item-inactive"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Alertes</span></a>
+    <a href="#check" class="menu-item menu-item-inactive"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Check-list</span></a>
+    <a href="#" onclick="toggleCopilot();return false;" class="menu-item menu-item-inactive"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><span>Copilote</span></a>
+  </nav>
+  <div class="side-foot">Mission raid 4 jours<br><span>Fonctionne hors connexion</span></div>
+</aside>
+
+<div class="shell">
+  <header class="topbar">
+    <button onclick="toggleSide()" aria-label="Menu" class="icon-btn menu-btn"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Rechercher une donnée…</div>
+    <span class="flex-1"></span>
+    <span id="net" class="pill">En ligne</span>
+    <button onclick="toggleTheme()" aria-label="Thème" class="icon-btn"><svg class="ic" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    <button onclick="callSec()" class="btn btn-danger"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> SOS</button>
+  </header>
+
+  <main class="main">
+
+    <section id="dash" class="hero">
+      <div>
+        <p class="hero-kicker">Mission en cours · Bonjour, explorateur</p>
+        <h1>À propos de l’<b>assistance explorateur</b></h1>
+        <p class="hero-text">Surveillance en temps réel, alertes, check-list de sortie et copilote, disponibles à tout moment, même hors connexion.</p>
+        <a href="#check" class="btn btn-coral">Lire la check-list</a>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi k-heat"><span class="kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-temp"/></svg></span><div id="tAir" class="kpi-val">--</div><div class="kpi-lab">Air · sol <span id="tGr">--</span></div></div>
+      <div class="kpi k-heart"><span class="kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div id="hr" class="kpi-val">--</div><div class="kpi-lab">Pouls</div></div>
+      <div class="kpi k-water"><span class="kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-glass"/></svg></span><div id="water" class="kpi-val">--</div><div class="kpi-lab">Réserve d’eau</div></div>
+      <div class="kpi k-hum"><span class="kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg></span><div id="hum" class="kpi-val">--</div><div class="kpi-lab">Hygrométrie</div></div>
+      <div class="kpi k-wind"><span class="kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg></span><div id="wind" class="kpi-val">--</div><div class="kpi-lab">Vent</div></div>
+      <div class="kpi k-bat"><span class="kpi-ic"><svg class="ic" aria-hidden="true"><use href="#i-bat"/></svg></span><div id="bat" class="kpi-val">--</div><div class="kpi-lab">Batterie QrX16</div></div>
+    </section>
+
+    <section class="grid-2 wide">
+      <div class="card">
+        <h2>Température de l’air</h2>
+        <svg id="chart" class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Courbe de température de l’air">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2705f" stop-opacity=".3"/><stop offset="1" stop-color="#f2705f" stop-opacity="0"/></linearGradient></defs>
+          <path id="area" fill="url(#g)" d=""/>
+          <path id="line" fill="none" stroke="#f2705f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d=""/>
+        </svg>
+        <div class="axis"><span>Il y a 2 min</span><span>Maintenant</span></div>
+      </div>
+
+      <div class="card risk">
+        <h2>Risque de coup de chaleur</h2>
+        <div id="riskNum" class="risk-num">--</div>
+        <b id="riskTxt" class="risk-txt">--</b>
+        <div class="gauge"><i id="riskPin" class="gauge-pin" style="left:0"></i></div>
+        <p class="hint">Calculé à partir de la température, du pouls, de l’humidité et de l’eau restante.</p>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div id="pos" class="card">
+        <h2>Position et itinéraire</h2>
+        <div class="row"><span>GPS</span><b id="gps">--</b></div>
+        <div class="row"><span>Hélisurface la plus proche</span><b id="heli">--</b></div>
+        <div class="row"><span>Camp</span><b id="camp">--</b></div>
+      </div>
+
+      <div id="alertes" class="card">
+        <h2>Alertes</h2>
+        <ul id="alerts" class="alerts custom-scrollbar"></ul>
+        <button onclick="snake()" class="btn btn-ghost">Simuler : serpent détecté (CH2019)</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div id="check" class="card">
+        <h2>Check-list de sortie <small>raid 4 jours</small></h2>
+        <div class="progress"><i id="prog"></i></div>
+        <small id="progTxt" class="hint"></small>
+        <div id="cl" class="cl"></div>
+      </div>
+    </section>
+
+    <footer class="foot">Nuit de l’Info 2026 · « L’assistance numérique d’un explorateur en conditions extrêmes »</footer>
+  </main>
+</div>
+
+<button onclick="toggleCopilot()" aria-label="Ouvrir le copilote" class="fab">
+  <svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><img src="image.png" alt="" onerror="this.remove()">
+  <span class="fab-dot"></span>
+</button>
+
+<div id="copilot" role="dialog" aria-label="Copilote" class="copilot-window">
+  <div class="cp-head">
+    <div class="cp-id">
+      <img src="image.png" alt="" onerror="this.style.display='none'">
+      <div><strong>Mon copilote</strong><small>● Assistant disponible</small></div>
+    </div>
+    <button onclick="toggleCopilot()" aria-label="Fermer" class="cp-close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+
+  <div class="cp-body custom-scrollbar">
+    <div class="cp-intro">
+      <h3>Bonjour, explorateur</h3>
+      <p>Comment puis-je vous aider pendant votre mission ?</p>
+    </div>
+    <div class="cp-sos">
+      <button id="callBtn" onclick="callSec()" class="btn btn-danger btn-block"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Appeler le centre de sécurité</button>
+      <div id="callState"></div>
+    </div>
+    <div id="msgs" class="msgs custom-scrollbar"></div>
+    <div class="cp-chips">
+      <p class="hint">Questions fréquentes</p>
+      <div id="chips"></div>
+    </div>
+    <div class="cp-input">
+      <input id="q" placeholder="Posez votre question…" aria-label="Votre question">
+      <button onclick="send()" aria-label="Envoyer" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
